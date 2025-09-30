@@ -1,17 +1,17 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.7                     
 ******************************************************************************
->> Linked Tue Sep 30 02:49:55 2025
+>> Linked Tue Sep 30 10:54:01 2025
 
 OUTPUT FILE NAME:   <SystickTimer.out>
-ENTRY POINT SYMBOL: "_c_int00_noinit_noargs"  address: 000003f9
+ENTRY POINT SYMBOL: "_c_int00_noinit_noargs"  address: 000003ed
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00040000  00000438  0003fbc8  R  X
+  FLASH                 00000000   00040000  0000042c  0003fbd4  R  X
   SRAM                  20000000   00008000  00000200  00007e00  RW X
 
 
@@ -19,9 +19,9 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00000438   00000438    r-x
+00000000    00000000    0000042c   0000042c    r-x
   00000000    00000000    0000026c   0000026c    r-- .intvecs
-  0000026c    0000026c    000001cc   000001cc    r-x .text
+  0000026c    0000026c    000001c0   000001c0    r-x .text
 20000000    20000000    00000200   00000000    rw-
   20000000    20000000    00000200   00000000    rw- .stack
 
@@ -34,12 +34,12 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    0000026c     
                   00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
 
-.text      0    0000026c    000001cc     
-                  0000026c    0000018c     main.obj (.text)
-                  000003f8    0000002c     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noinit_noargs:_c_int00_noinit_noargs)
-                  00000424    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
-                  00000430    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  00000434    00000004                                   : exit.c.obj (.text:abort:abort)
+.text      0    0000026c    000001c0     
+                  0000026c    00000180     main.obj (.text)
+                  000003ec    0000002c     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noinit_noargs:_c_int00_noinit_noargs)
+                  00000418    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00000424    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  00000428    00000004                                   : exit.c.obj (.text:abort:abort)
 
 .cinit     0    00000000    00000000     UNINITIALIZED
 
@@ -59,9 +59,9 @@ MODULE SUMMARY
        ------                         ----   -------   -------
     .\
        tm4c123gh6pm_startup_ccs.obj   12     620       0      
-       main.obj                       396    0         0      
+       main.obj                       384    0         0      
     +--+------------------------------+------+---------+---------+
-       Total:                         408    620       0      
+       Total:                         396    620       0      
                                                               
     D:\CCS12.8.1.00005_win64\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
        boot_cortex_m.c.obj            44     0         0      
@@ -72,17 +72,17 @@ MODULE SUMMARY
                                                               
        Stack:                         0      0         512    
     +--+------------------------------+------+---------+---------+
-       Grand Total:                   460    620       512    
+       Grand Total:                   448    620       512    
 
 
 GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
 
 address   name                   
 -------   ----                   
-00000435  C$$EXIT                
-00000347  GPIOF_Handler          
-00000425  ResetISR               
-00000379  SysTickHandler         
+00000429  C$$EXIT                
+00000351  GPIOF_Handler          
+00000419  ResetISR               
+0000036b  SysTickHandler         
 20000200  __STACK_END            
 00000200  __STACK_SIZE           
 20000200  __STACK_TOP            
@@ -96,12 +96,12 @@ UNDEFED   __mpu_init
 20000000  __stack                
 20000000  __start___llvm_prf_cnts
 20000000  __stop___llvm_prf_cnts 
-000003f9  _c_int00_noinit_noargs 
-00000431  _system_pre_init       
-00000435  abort                  
+000003ed  _c_int00_noinit_noargs 
+00000425  _system_pre_init       
+00000429  abort                  
 ffffffff  binit                  
 00000000  g_pfnVectors           
-00000385  main                   
+00000377  main                   
 0000026d  portf_init             
 
 
@@ -113,14 +113,14 @@ address   name
 00000000  g_pfnVectors           
 00000200  __STACK_SIZE           
 0000026d  portf_init             
-00000347  GPIOF_Handler          
-00000379  SysTickHandler         
-00000385  main                   
-000003f9  _c_int00_noinit_noargs 
-00000425  ResetISR               
-00000431  _system_pre_init       
-00000435  C$$EXIT                
-00000435  abort                  
+00000351  GPIOF_Handler          
+0000036b  SysTickHandler         
+00000377  main                   
+000003ed  _c_int00_noinit_noargs 
+00000419  ResetISR               
+00000425  _system_pre_init       
+00000429  C$$EXIT                
+00000429  abort                  
 20000000  __stack                
 20000000  __start___llvm_prf_cnts
 20000000  __stop___llvm_prf_cnts 
